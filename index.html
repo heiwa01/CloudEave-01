@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f6b4f">
+<meta name="description" content="『云檐丨CloudEave』MC 1.21.11 纯生存服务器官方站点，提供服务器地址、实时地图、游玩教程、优质模组与版本更新记录。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="『云檐丨CloudEave』- 官方网站">
+<meta property="og:description" content="一个稳定离线、长期运行的 MC 纯生存服务器，支持 1.21.11 客户端直连。">
+<title>『云檐丨CloudEave』-官方网站</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+/* ==================================================
+   云檐趣阁 · 社区同款视觉
+   浅灰绿底 / 白色卡片 / 深绿主色 / 顶部栏 + 左侧分组导航
+   ================================================== */
+
+:root {
+    --bg: #f6f7f6;
+    --card: #ffffff;
+    --line: #e6e9e7;
+    --line-soft: #eef1ef;
+    --text: #16211c;
+    --text-body: #3d4a43;
+    --muted: #5a6660;
+    --faint: #68746d;
+
+    --brand-900: #082e22;
+    --brand-800: #0c3d2d;
+    --brand-700: #0f6b4f;
+    --brand-600: #137a5b;
+    --brand-100: #d5eade;
+    --brand-50: #e9f4ee;
+
+    --amber-50: #fdf4e3;
+    --amber-700: #96660f;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    --shadow: 0 1px 2px rgba(16, 32, 24, .05), 0 12px 32px -26px rgba(16, 32, 24, .55);
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+    background: var(--bg);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 12px;
+    z-index: 200;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: #fff;
+    background: var(--brand-700);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    transition: top .15s ease;
+}
+.skip-link:focus { top: 0; text-decoration: none; }
+
+::selection { color: var(--brand-900); background: var(--brand-100); }
+
+a { color: var(--brand-700); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; }
+
+/* ================= 顶部栏 ================= */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 64px;
+    padding: 0 24px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; }
+.brand-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--brand-50);
+    color: var(--brand-700);
+    font-size: 16px;
+    font-weight: 600;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.brand-mark img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: .01em; }
+.brand-sub { font-size: 10px; letter-spacing: .16em; color: var(--faint); text-transform: uppercase; }
+
+.top-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+/* ================= 通用按钮 ================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.btn:hover { background: #f7f9f8; text-decoration: none; }
+.btn:active { background: #eff3f1; }
+.btn[disabled] { color: var(--faint); background: #f7f9f8; cursor: default; }
+
+.btn-primary {
+    color: #fff;
+    background: var(--brand-700);
+    border-color: var(--brand-700);
+}
+.btn-primary:hover { background: var(--brand-600); border-color: var(--brand-600); }
+.btn-primary:active { background: var(--brand-800); }
+
+.btn-sm { height: 30px; padding: 0 12px; font-size: 12px; }
+
+/* 状态胶囊 */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 13px;
+    font-size: 12.5px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #bcc6c1; flex-shrink: 0; }
+.status-pill.is-online { color: var(--brand-700); background: var(--brand-50); border-color: var(--brand-100); }
+.status-pill.is-online .status-dot { background: #16a34a; }
+
+/* ================= 页面骨架 ================= */
+.shell {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+}
+
+/* 左侧导航 */
+.sidebar {
+    position: sticky;
+    top: 64px;
+    flex-shrink: 0;
+    width: 200px;
+    padding: 20px 0 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 64px);
+}
+.side-label {
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--faint);
+    padding: 0 12px;
+    margin: 16px 0 8px;
+}
+.side-label:first-child { margin-top: 0; }
+.side-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 12px;
+    margin-bottom: 2px;
+    font-family: inherit;
+    font-size: 13.5px;
+    text-align: left;
+    color: #4a5751;
+    background: none;
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.side-item svg { flex-shrink: 0; opacity: .75; }
+.side-item:hover { background: #eef2f0; color: var(--text); }
+.side-item.active {
+    background: var(--brand-50);
+    color: var(--brand-900);
+    font-weight: 600;
+    border-left-color: var(--brand-700);
+}
+.side-item.active svg { opacity: 1; color: var(--brand-700); }
+
+/* 主内容 */
+.content { flex: 1; min-width: 0; padding-top: 24px; }
+
+/* ================= 页头 ================= */
+.page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.page-eyebrow {
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 6px;
+}
+.page-title { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.3; letter-spacing: .01em; }
+.page-sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+/* ================= 卡片 ================= */
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+}
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.card-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.card-note { font-size: 12.5px; color: var(--faint); }
+
+/* 通用网格 */
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+.grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
+.grid-2 > .card, .grid-4 > .card { margin-bottom: 0; }
+
+/* ================= 首页 Hero ================= */
+.hero {
+    position: relative;
+    padding: 26px 26px 24px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-lg);
+    color: #fff;
+    background: radial-gradient(120% 150% at 88% -10%, #1a6a4f 0%, #0d4231 48%, #092c21 100%);
+    box-shadow: 0 18px 40px -30px rgba(9, 44, 33, .9);
+}
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 11px;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #cfe6da;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 999px;
+}
+.hero h1 {
+    font-size: 30px;
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: .01em;
+    margin: 14px 0 8px;
+}
+.hero-desc { font-size: 13.5px; color: #bed4c8; max-width: 560px; }
+/* ================= 信息行 ================= */
+.rows { display: flex; flex-direction: column; }
+.row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line-soft);
+}
+.row:first-child { padding-top: 0; }
+.row:last-child { padding-bottom: 0; border-bottom: none; }
+.row-label { flex-shrink: 0; width: 84px; font-size: 13px; color: var(--muted); }
+.row-value {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: var(--text);
+    word-break: break-all;
+}
+
+/* ================= 列表 ================= */
+.list { margin-left: 18px; font-size: 13.5px; color: var(--text-body); }
+.list li { margin-bottom: 5px; }
+.list li:last-child { margin-bottom: 0; }
+.list li::marker { color: var(--brand-700); }
+
+.note { font-size: 12.5px; color: var(--faint); margin-top: 10px; }
+
+/* ================= 设置项 ================= */
+.kv-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.kv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    background: #f7f9f8;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+}
+.kv-label { color: var(--muted); }
+.kv-value { color: var(--text); font-weight: 600; }
+
+/* ================= 标签 ================= */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    margin: 0 6px 6px 0;
+    font-size: 12px;
+    color: var(--text-body);
+    background: #f2f5f3;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.chip-brand { color: var(--brand-700); background: var(--brand-50); border-color: var(--brand-100); }
+.chip-soft { color: var(--muted); background: #f4f6f5; border-color: transparent; }
+
+/* ================= 运行属性 ================= */
+.stat-card { display: flex; flex-direction: column; }
+.stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    color: var(--brand-700);
+    background: var(--brand-50);
+}
+.stat-label { font-size: 12.5px; color: var(--muted); }
+.stat-value { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.25; letter-spacing: -.01em; }
+.stat-sub { font-size: 12px; color: var(--faint); margin-top: 2px; }
+.stat-bar {
+    height: 6px;
+    margin: 8px 0 6px;
+    background: #eef1ef;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.stat-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #0f6b4f 0%, #2f9d76 100%); border-radius: 999px; transition: width .45s cubic-bezier(.22, 1, .36, 1); }
+
+/* 玩家 */
+.players { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fdfefd;
+}
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    border-radius: 50%;
+}
+.player-main { min-width: 0; }
+.player-name { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+.player-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--faint); }
+.coord { font-family: var(--mono); }
+
+/* 空状态 */
+.empty { padding: 32px 0; text-align: center; color: var(--faint); font-size: 13px; }
+.empty-sub { font-size: 12px; color: var(--faint); margin-top: 3px; }
+
+/* ================= 教程 ================= */
+.version-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.version {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 13px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    background: #f7f9f8;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+.badge-test {
+    font-family: inherit;
+    font-size: 10.5px;
+    line-height: 1.6;
+    padding: 0 6px;
+    color: var(--amber-700);
+    background: #fff;
+    border: 1px solid #f2e2c4;
+    border-radius: 4px;
+}
+
+.launchers { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.launcher {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px;
+    background: #f9fbfa;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.launcher-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--faint);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.launcher-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.launcher-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.launcher-desc { font-size: 12px; color: var(--faint); margin-bottom: 12px; }
+.launcher .btn { width: 100%; margin-top: auto; }
+
+.video-box {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #0b1512;
+}
+.video-box video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0b1512; }
+
+/* ================= 优质模组 ================= */
+.recommend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    background: linear-gradient(180deg, #eef7f1 0%, #e9f4ee 100%);
+    border: 1px solid var(--brand-100);
+    border-radius: var(--radius);
+}
+.recommend-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: var(--brand-700);
+    background: #fff;
+    border: 1px solid var(--brand-100);
+    border-radius: 10px;
+}
+.recommend strong { display: block; font-size: 16px; font-weight: 700; color: var(--brand-900); }
+.recommend span { font-size: 12.5px; color: #4f7a68; }
+
+.mod-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-soft);
+}
+.mod-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #f7f9f8;
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+}
+.mod-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mod-item:last-child { padding-bottom: 0; border-bottom: none; }
+.mod-item:first-of-type { padding-top: 2px; }
+.mod-main { flex: 1 1 auto; min-width: 0; }
+.mod-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+}
+.mod-alt {
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--muted);
+    background: #f2f5f3;
+    border-radius: 5px;
+}
+.mod-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.6; }
+.mod-item .btn { flex-shrink: 0; }
+
+.mod-count {
+    flex-shrink: 0;
+    padding: 1px 9px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    background: #f4f6f5;
+    border-radius: 999px;
+}
+.btn-dl { gap: 5px; color: var(--brand-700); background: var(--brand-50); border-color: var(--brand-100); }
+.btn-dl:hover { color: var(--brand-800); background: #dfeee5; border-color: var(--brand-100); text-decoration: none; }
+.btn-dl:active { background: var(--brand-100); }
+.btn-dl svg { opacity: .85; }
+.mod-hint { margin: 2px 2px 0; font-size: 12.5px; color: var(--faint); line-height: 1.7; }
+
+/* ================= 官方公告 ================= */
+.pill-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.pill-tab {
+    height: 34px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #4a5751;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.pill-tab:hover { border-color: var(--brand-100); color: var(--brand-700); }
+.pill-tab.active {
+    color: #fff;
+    font-weight: 600;
+    background: var(--brand-700);
+    border-color: var(--brand-700);
+}
+.subpanel { display: none; }
+.subpanel.active { display: block; }
+
+.post { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
+.post:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+.post-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.post-meta { font-size: 12px; color: var(--faint); margin: 2px 0 6px; }
+.post-body { font-size: 13.5px; }
+
+/* 更新日志时间线 */
+.tl-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+}
+.tl-meta b { font-family: var(--mono); font-weight: 600; color: var(--brand-700); }
+.tl-sep { width: 4px; height: 4px; border-radius: 50%; background: #d3dbd6; }
+.tl-year {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .18em;
+    color: var(--faint);
+}
+.tl-year::after { content: ''; flex: 1; height: 1px; background: var(--line-soft); }
+
+.tl-list { list-style: none; margin: 0; padding: 0; max-width: 780px; }
+.tl-item {
+    --tl-x: 72px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 32px;
+    padding-bottom: 22px;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--tl-x) - 1px);
+    top: 13px;
+    bottom: -1px;
+    width: 2px;
+    background: linear-gradient(180deg, #dfe7e2 0%, #e6ece8 55%, #edf1ee 100%);
+}
+.tl-item:last-child::after { display: none; }
+.tl-node {
+    position: absolute;
+    top: 2px;
+    left: calc(var(--tl-x) - 5px);
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 2px solid #cfdad4;
+    border-radius: 50%;
+}
+.tl-item.is-major .tl-node {
+    background: var(--brand-600);
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 3px var(--brand-50);
+}
+.tl-item.is-latest .tl-node {
+    background: var(--brand-700);
+    border-color: var(--brand-700);
+    box-shadow: 0 0 0 4px #dcefe4;
+}
+
+.tl-date { padding-top: 1px; text-align: right; }
+.tl-md {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .01em;
+}
+.tl-item.is-major .tl-md { color: var(--brand-700); }
+.tl-item.is-latest .tl-md { color: var(--brand-900); }
+
+.tl-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; }
+.tl-ver {
+    flex-shrink: 0;
+    padding: 1px 7px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #5d6a63;
+    background: #f4f6f5;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+.tl-item.is-major .tl-ver {
+    color: var(--brand-700);
+    background: var(--brand-50);
+    border-color: var(--brand-100);
+}
+.tl-item.is-latest .tl-ver { color: #fff; background: var(--brand-700); border-color: var(--brand-700); }
+.tl-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.5; transition: color .15s ease; }
+.tl-item:hover .tl-title { color: var(--brand-700); }
+.tl-text { font-size: 13px; color: var(--text-body); margin-top: 4px; line-height: 1.65; }
+.tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tl-tag {
+    padding: 1px 9px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #5d6a63;
+    background: #f4f6f5;
+    border-radius: 999px;
+}
+.tl-tag.is-key { color: var(--brand-700); background: var(--brand-50); }
+@media (max-width: 640px) {
+    .tl-item { --tl-x: 5px; grid-template-columns: minmax(0, 1fr); column-gap: 0; padding-left: 22px; padding-bottom: 18px; }
+    .tl-item::after { top: 14px; }
+    .tl-md { font-size: 12px; }
+    .tl-date { text-align: left; margin-bottom: 3px; padding-top: 0; }
+    .tl-row { gap: 3px 8px; }
+    .tl-title { font-size: 13.5px; }
+    .tl-text { font-size: 12.5px; }
+    .tl-meta { gap: 3px 8px; margin-bottom: 14px; padding-bottom: 12px; }
+    .tl-sep { display: none; }
+}
+
+/* ================= 补充说明 ================= */
+.tips { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.tip {
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.tip-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+.tip-title::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-700);
+    flex-shrink: 0;
+}
+.tip-content { font-size: 13.5px; color: var(--text-body); }
+
+.cmd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--brand-900);
+    background: var(--brand-50);
+    border-radius: 5px;
+    word-break: break-all;
+}
+.tip-content strong { color: var(--text); font-weight: 600; }
+
+.group-box {
+    margin-top: 16px;
+    padding: 18px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.group-box p { font-size: 12.5px; color: var(--muted); }
+.group-number { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--brand-700); }
+
+/* ================= 页脚 ================= */
+.footer {
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--faint);
+}
+
+/* ================= 滚动条 ================= */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 107, 79, .3) transparent;
+}
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(15, 107, 79, .26);
+    background-clip: content-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    transition: background-color .2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 107, 79, .48);
+    background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:active {
+    background: rgba(15, 107, 79, .62);
+    background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+/* 移动端横向导航条：细一点 */
+.sidebar::-webkit-scrollbar {
+    height: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(15, 107, 79, .2);
+    background-clip: content-box;
+    border: 1px solid transparent;
+}
+
+/* ================= 面板切换 ================= */
+.panel { display: none; }
+/* 旧面板收缩淡出 0.2s */
+.panel.is-leaving {
+    display: block;
+    pointer-events: none;
+    animation: panel-out .2s ease-in forwards;
+}
+/* 新面板展开 0.3s */
+.panel.active {
+    display: block;
+    animation: panel-in .3s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes panel-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: scale(.985) translateY(-8px); }
+}
+@keyframes panel-in {
+    from { opacity: 0; transform: scale(.985) translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .panel.is-leaving, .panel.active { animation: none; }
+}
+
+/* ================= 响应式 ================= */
+@media (min-width: 640px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .kv-grid { grid-template-columns: repeat(2, 1fr); }
+    .players { grid-template-columns: repeat(2, 1fr); }
+    .launchers { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .players { grid-template-columns: repeat(3, 1fr); }
+    .tips { grid-template-columns: repeat(2, 1fr); }
+    .tips .tip:first-child { grid-column: 1 / -1; }
+}
+/* ================= 移动端适配 ================= */
+/* 平板 / 手机共用：顶栏、骨架、导航、页头 */
+@media (max-width: 900px) {
+    .topbar {
+        height: 56px;
+        padding: 0 14px;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+    .brand { gap: 9px; min-width: 0; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 9px; font-size: 15px; }
+    .brand-text { min-width: 0; }
+    .brand-name { font-size: 15px; white-space: nowrap; }
+    .brand-sub { font-size: 9px; letter-spacing: .12em; }
+    .top-actions { margin-left: auto; flex: 0 0 auto; width: auto; }
+    .status-pill { height: 30px; padding: 0 11px; font-size: 12px; }
+
+    /* 交叉轴拉伸，避免面板宽度被内容收缩 */
+    .shell {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0 14px 28px;
+    }
+
+    /* 导航：横向胶囊 + 吸顶 + 横滑 */
+    .sidebar {
+        position: sticky;
+        top: 56px;
+        z-index: 55;
+        width: 100%;
+        min-height: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        margin: 0 -14px;
+        padding: 10px 14px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line-soft);
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+    }
+    .sidebar::-webkit-scrollbar { display: none; }
+    .sidebar.is-stuck { box-shadow: 0 8px 16px -14px rgba(16, 32, 24, .55); }
+    .sidebar.can-right {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    }
+    .sidebar.can-left {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+        mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+    }
+    .sidebar.can-left.can-right {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 26px), transparent);
+        mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 26px), transparent);
+    }
+    .side-label { display: none; }
+    .side-item {
+        flex: 0 0 auto;
+        width: auto;
+        height: 34px;
+        margin: 0;
+        padding: 0 12px;
+        font-size: 13px;
+        color: #4a5751;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        white-space: nowrap;
+        scroll-snap-align: start;
+        transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .side-item svg { width: 14px; height: 14px; }
+    .side-item:hover { background: var(--card); color: #4a5751; }
+    .side-item.active {
+        color: var(--brand-900);
+        background: var(--brand-50);
+        border-color: var(--brand-100);
+    }
+
+    .content { width: 100%; padding-top: 16px; }
+
+    .page-head { align-items: center; gap: 10px 12px; margin-bottom: 14px; }
+    .page-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+    .page-title { font-size: 22px; }
+    .page-sub { font-size: 12.5px; }
+    .page-head .btn { flex: 0 0 auto; height: 32px; padding: 0 12px; font-size: 12.5px; }
+
+    /* 运行属性：两列紧凑卡片 */
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .stat-card { padding: 14px; }
+    .stat-top { margin-bottom: 8px; gap: 6px; }
+    .stat-icon { width: 28px; height: 28px; border-radius: 8px; }
+    .stat-icon svg { width: 15px; height: 15px; }
+    .stat-label { font-size: 11.5px; text-align: right; }
+    .stat-value { font-size: 21px; }
+    .stat-sub { font-size: 11px; line-height: 1.45; }
+    .stat-bar { margin: 7px 0 5px; }
+
+    .footer {
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+        font-size: 11.5px;
+        line-height: 1.6;
+    }
+}
+
+/* 手机：密度与单列排版 */
+@media (max-width: 640px) {
+    .card { padding: 16px; margin-bottom: 12px; }
+    .card-head { flex-wrap: wrap; row-gap: 2px; margin-bottom: 12px; }
+    .card-note { flex-basis: 100%; font-size: 12px; line-height: 1.5; }
+
+    .hero { padding: 18px; margin-bottom: 12px; border-radius: var(--radius); }
+    .hero h1 { font-size: 22px; margin: 12px 0 6px; }
+    .hero-desc { font-size: 13px; }
+
+    /* 快速连接：标签 + 复制按钮一行，地址独占一行 */
+    .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 3px 12px;
+        padding: 11px 0;
+    }
+    .row-label { grid-area: 1 / 1 / 2 / 2; width: auto; font-size: 12.5px; }
+    .row-value { grid-area: 2 / 1 / 3 / 3; font-size: 13px; line-height: 1.55; }
+    .row .btn { grid-area: 1 / 2 / 2 / 3; }
+
+    .grid-2, .kv-grid { gap: 12px; }
+    .players { gap: 8px; }
+    .player { padding: 9px 11px; }
+
+    .launcher { padding: 14px 12px; }
+    .launcher-icon { width: 36px; height: 36px; margin-bottom: 8px; }
+    .launcher-name { font-size: 13.5px; }
+    .launcher-desc { font-size: 11.5px; margin-bottom: 9px; }
+    .launcher .btn { height: 32px; font-size: 12.5px; }
+
+    .recommend { padding: 14px; gap: 12px; margin-bottom: 12px; }
+    .recommend strong { font-size: 15px; }
+
+    .mod-item { gap: 10px; padding: 12px 0; }
+    .mod-icon { width: 32px; height: 32px; border-radius: 8px; }
+    .mod-name { font-size: 13px; }
+    .mod-desc { font-size: 12px; }
+    .mod-item .btn { height: 30px; padding: 0 10px; font-size: 12px; }
+
+    .tip { padding: 14px 16px; }
+    .group-box { padding: 16px; margin-top: 12px; }
+    .page-title { font-size: 21px; }
+}
+
+/* 小屏手机 */
+@media (max-width: 380px) {
+    .brand-sub { display: none; }
+    .brand-name { font-size: 14.5px; }
+    .status-pill { padding: 0 9px; font-size: 11.5px; }
+    .stat-value { font-size: 19px; }
+    .hero h1 { font-size: 20px; }
+    .page-title { font-size: 20px; }
+    .side-item { font-size: 12.5px; padding: 0 10px; }
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ================= 顶部栏 ================= -->
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">云<img src="logo.png" alt="云檐服务器 Logo" onerror="this.remove()"></span>
+        <span class="brand-text">
+            <span class="brand-name">云檐丨CloudEave</span>
+            <span class="brand-sub">CloudEave · MC Server</span>
+        </span>
+    </div>
+    <div class="top-actions">
+        <span id="server-status" class="status-pill" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">未连接至服务器</span>
+        </span>
+    </div>
+</header>
+
+<!-- ================= 主体 ================= -->
+<div class="shell">
+    <aside class="sidebar" role="tablist" aria-label="站点栏目">
+        <p class="side-label" role="presentation">服务器</p>
+            <button type="button" role="tab" id="nav-basic" aria-controls="panel-basic" tabindex="-1" class="side-item active" data-target="panel-basic" aria-selected="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8.5 9h7M8.5 13h7M8.5 17h4"></path></svg>
+                基础信息
+            </button>
+            <button type="button" role="tab" id="nav-status" aria-controls="panel-status" tabindex="-1" class="side-item" data-target="panel-status" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5l4.2-6.3 3.1 4.2L15 7l5 9.5"></path><path d="M4 20h16"></path></svg>
+                运行属性
+            </button>
+
+        <p class="side-label" role="presentation">内容</p>
+            <button type="button" role="tab" id="nav-tutorial" aria-controls="panel-tutorial" tabindex="-1" class="side-item" data-target="panel-tutorial" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg>
+                游玩教程
+            </button>
+            <button type="button" role="tab" id="nav-mods" aria-controls="panel-mods" tabindex="-1" class="side-item" data-target="panel-mods" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>
+                优质模组
+            </button>
+            <button type="button" role="tab" id="nav-notice" aria-controls="panel-notice" tabindex="-1" class="side-item" data-target="panel-notice" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l10 5V5z"></path><path d="M14 8.5a3.5 3.5 0 0 1 0 7"></path><path d="M7 15v4"></path></svg>
+                官方公告
+            </button>
+            <button type="button" role="tab" id="nav-tips" aria-controls="panel-tips" tabindex="-1" class="side-item" data-target="panel-tips" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4.5h1"></path></svg>
+                补充说明
+            </button>
+
+    </aside>
+
+    <main class="content" id="main" tabindex="-1">
+
+        <!-- ===== 面板：基础信息 ===== -->
+        <section id="panel-basic" class="panel active" role="tabpanel" aria-labelledby="nav-basic" tabindex="0">
+            <div class="hero">
+                <span class="hero-badge">CLOUDEAVE · MC 服务器</span>
+                <h1>云檐之下，安心生存</h1>
+                <p class="hero-desc">一个稳定离线、长期运行的MC纯生存服务器，欢迎各位玩家游玩！</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">快速连接</h2>
+                    <span class="card-note">复制后粘贴到客户端「添加服务器」</span>
+                </div>
+                <div class="rows">
+                    <div class="row">
+                        <span class="row-label">服务器地址</span>
+                        <span class="row-value" id="server-address">b1.tudouai.cn:54005</span>
+                        <button type="button" class="btn btn-sm" data-copy="server-address" aria-label="复制服务器地址">复制</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">实时地图</span>
+                        <a class="row-value" id="map-url" href="https://tudouai.cn/map/8megp5oonl" target="_blank" rel="noopener">https://tudouai.cn/map/8megp5oonl</a>
+                        <button type="button" class="btn btn-sm" data-copy="map-url" aria-label="复制实时地图链接">复制</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-head">
+                        <h2 class="card-title">开服信息</h2>
+                    </div>
+                    <ul class="list">
+                        <li>长期稳定运行</li>
+                        <li>最大在线：20 人</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <h2 class="card-title">游戏内管理员</h2>
+                        <span class="card-note">共 4 位</span>
+                    </div>
+                    <div>
+                        <span class="chip">heiwa01</span>
+                        <span class="chip">JJLSWCJ</span>
+                        <span class="chip">614</span>
+                        <span class="chip">txvnj</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">服务器设置</h2>
+                </div>
+                <div class="kv-grid">
+                    <div class="kv">
+                        <span class="kv-label">游戏难度</span>
+                        <span class="kv-value">困难</span>
+                    </div>
+                    <div class="kv">
+                        <span class="kv-label">死亡保留物品</span>
+                        <span class="kv-value">开启</span>
+                    </div>
+                    <div class="kv">
+                        <span class="kv-label">生物破坏方块</span>
+                        <span class="kv-value">关闭</span>
+                    </div>
+                    <div class="kv">
+                        <span class="kv-label">允许玩家 PVP</span>
+                        <span class="kv-value">开启</span>
+                    </div>
+                    <div class="kv">
+                        <span class="kv-label">正版验证</span>
+                        <span class="kv-value">关闭</span>
+                    </div>
+                </div>
+                <p class="note">其余配置保持游戏默认</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">游玩规则</h2>
+                </div>
+                <ul class="list">
+                    <li>禁止恶意崩服、攻击服务器</li>
+                    <li>尽量不要单向远距离跑图，减少服务器负担</li>
+                    <li>禁止开挂，使用作弊客户端</li>
+                </ul>
+                <p class="note">其余内容未作魔改</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">补充说明</h2>
+                </div>
+                <p>若遇到任何的问题，可以加入我们的交流群：<span class="cmd">1127411282</span>，这里会包含更多教程。祝大家在云檐，拥有愉快的生存时光！</p>
+            </div>
+        </section>
+
+        <!-- ===== 面板：运行属性 ===== -->
+        <section id="panel-status" class="panel" role="tabpanel" aria-labelledby="nav-status" tabindex="0">
+            <div class="page-head">
+                <div>
+                    <p class="page-eyebrow">CLOUDEAVE · 实时监控</p>
+                    <h2 class="page-title">运行属性</h2>
+                    <p class="page-sub">实时监控数据，每 15 秒自动刷新</p>
+                </div>
+                <button type="button" class="btn" id="btn-refresh">刷新数据</button>
+            </div>
+
+            <div class="grid-4">
+                <div class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path></svg>
+                        </span>
+                        <span class="stat-label">CPU 核心数</span>
+                    </div>
+                    <div class="stat-value" id="stat-cpu">-- 核心</div>
+                    <div class="stat-sub">Java 服务端可用核心</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 7V4M12 7V4M17 7V4M7 20v-3M12 20v-3M17 20v-3"></path></svg>
+                        </span>
+                        <span class="stat-label">内存使用</span>
+                    </div>
+                    <div class="stat-value" id="stat-mem">-- GB</div>
+                    <div class="stat-bar"><div class="stat-bar-fill" id="mem-bar"></div></div>
+                    <div class="stat-sub" id="stat-mem-sub">占用进度</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8" cy="10" r="1.4"></circle><path d="M3 15h18"></path></svg>
+                        </span>
+                        <span class="stat-label">存储空间</span>
+                    </div>
+                    <div class="stat-value">20 GB</div>
+                    <div class="stat-sub">服务器总磁盘配额</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 14H10l-1 8 8.5-12H12z"></path></svg>
+                        </span>
+                        <span class="stat-label">服务器 TPS</span>
+                    </div>
+                    <div class="stat-value" id="stat-tps">--</div>
+                    <div class="stat-sub">标准 20.0 TPS</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">在线玩家列表</h2>
+                    <span class="chip chip-brand" id="player-count">0 / 20</span>
+                </div>
+                <div id="player-list" class="empty">
+                    <p>暂无玩家在线</p>
+                    <p class="empty-sub">数据实时更新中</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 面板：游玩教程 ===== -->
+        <section id="panel-tutorial" class="panel" role="tabpanel" aria-labelledby="nav-tutorial" tabindex="0">
+            <div class="page-head">
+                <div>
+                    <p class="page-eyebrow">CLOUDEAVE · 新手引导</p>
+                    <h2 class="page-title">游玩教程</h2>
+                    <p class="page-sub">按以下步骤准备客户端，即可连接服务器</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">需要游戏客户端的版本</h2>
+                </div>
+                <div class="version-row">
+                    <span class="version">JAVA 1.21.11</span>
+                    <span class="version">26.1 <span class="badge-test">测</span></span>
+                    <span class="version">26.2 <span class="badge-test">测</span></span>
+                    <span class="version">26.3 <span class="badge-test">测</span></span>
+                </div>
+                <p class="note">标注「测」的版本仍在测试中，可能出现不稳定情况</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">游戏启动器下载资源</h2>
+                </div>
+                <div class="launchers">
+                    <div class="launcher">
+                        <div class="launcher-icon">PCL<img src="pcl.png" alt="PCL 启动器图标" loading="lazy" onerror="this.remove()"></div>
+                        <div class="launcher-name">PCL 启动器</div>
+                        <div class="launcher-desc">Plain Craft Launcher</div>
+                        <a class="btn btn-primary" href="https://1859015095.share.123pan.cn/123pan/Gl4cvd-2TiEH?pwd=pcl2#" target="_blank" rel="noopener">立即下载</a>
+                    </div>
+                    <div class="launcher">
+                        <div class="launcher-icon">HMCL<img src="hmcl.png" alt="HMCL 启动器图标" loading="lazy" onerror="this.remove()"></div>
+                        <div class="launcher-name">HMCL 启动器</div>
+                        <div class="launcher-desc">Hello Minecraft Launcher</div>
+                        <a class="btn btn-primary" href="https://1859015095.share.123pan.cn/123pan/Gl4cvd-QwVQH?pwd=hmcl#" target="_blank" rel="noopener">立即下载</a>
+                    </div>
+                    <div class="launcher">
+                        <div class="launcher-icon">FCL<img src="fcl.png" alt="FCL 启动器图标" loading="lazy" onerror="this.remove()"></div>
+                        <div class="launcher-name">FCL 启动器</div>
+                        <div class="launcher-desc">Fold Craft Launcher</div>
+                        <a class="btn btn-primary" href="https://1859015095.share.123pan.cn/123pan/Gl4cvd-fj1EH?pwd=FCL1#" target="_blank" rel="noopener">立即下载</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">视频教程</h2>
+                </div>
+                <div class="video-box">
+                    <video controls preload="metadata" playsinline poster="poster.jpg">
+                        <source src="video.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 面板：优质模组 ===== -->
+        <section id="panel-mods" class="panel" role="tabpanel" aria-labelledby="nav-mods" tabindex="0">
+            <div class="page-head">
+                <div>
+                    <p class="page-eyebrow">CLOUDEAVE · 精选资源</p>
+                    <h2 class="page-title">优质模组</h2>
+                    <p class="page-sub">光影与优化模组，均由管理员实测后筛选</p>
+                </div>
+            </div>
+
+            <div class="recommend">
+                <span class="recommend-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"></path></svg>
+                </span>
+                <div>
+                    <strong>官方推荐</strong>
+                    <span>以下资源均由管理员实测筛选，可按需安装</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">光影包</h2>
+                    <span class="mod-count">3 个</span>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/MakeUp%20-%20Ultra%20Fast.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">MakeUp - Ultra Fast</div>
+                        <p class="mod-desc">追求画质与性能平衡，效果可自由开关，适配不同配置。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/shader/makeup-ultra-fast-shaders" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Complementary%20Shaders%20-%20Reimagined.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Complementary Shaders - Reimagined</div>
+                        <p class="mod-desc">保留 Minecraft 本身特色，兼具高质量细节与性能。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/shader/complementary-reimagined" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Complementary%20Shaders%20-%20Unbound.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Complementary Shaders - Unbound</div>
+                        <p class="mod-desc">重塑游戏视觉，偏向更写实、氛围感更强的画面效果。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/shader/complementary-unbound" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">优化类模组</h2>
+                    <span class="mod-count">9 个</span>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Cloth%20Config.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Cloth Config</div>
+                        <p class="mod-desc">模组的配置库，用来构建游戏内的设置界面。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/cloth-config" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Fabric%20API.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Fabric API</div>
+                        <p class="mod-desc">轻量化模块化 API，提供钩子与兼容能力，供 Fabric 模组使用。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Iris.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Iris</div>
+                        <p class="mod-desc">现代光影加载器，目标兼容现有的 OptiFine 光影包。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/iris" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Lithium.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Lithium<span class="mod-alt">锂</span></div>
+                        <p class="mod-desc">无妥协的游戏逻辑优化模组，单机与服务器都适用。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/lithium" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Mod%20Menu.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Mod Menu</div>
+                        <p class="mod-desc">添加模组菜单，用来查看已安装的模组列表。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/modmenu" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Text%20Placeholder%20API.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Text Placeholder API</div>
+                        <p class="mod-desc">为模组提供占位符与文本处理的工具库。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/placeholder-api" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Presence%20Footsteps.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Presence Footsteps</div>
+                        <p class="mod-desc">丰富脚步声音效模组，不同方块拥有专属动态脚步声。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/presence-footsteps" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Sodium.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Sodium<span class="mod-alt">钠</span></div>
+                        <p class="mod-desc">高性能渲染优化模组，大幅提升游戏帧率。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+                <div class="mod-item">
+                    <span class="mod-icon"><img src="mods/Sound%20Physics%20Remastered.png" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></span>
+                    <div class="mod-main">
+                        <div class="mod-name">Sound Physics Remastered</div>
+                        <p class="mod-desc">提供真实的声音衰减、混响与方块吸音效果。</p>
+                    </div>
+                    <a class="btn btn-sm btn-dl" href="https://modrinth.com/mod/sound-physics-remastered" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M5 19.5h14"></path></svg><span>下载</span></a>
+                </div>
+            </div>
+
+            <p class="mod-hint">点击「下载」跳转官方发布页，请按自己的客户端版本选择对应文件；模组放在 <span class="cmd">mods</span> 文件夹里，光影包则放入 <span class="cmd">shaderpacks</span> 文件夹。</p>
+        </section>
+
+        <!-- ===== 面板：官方公告 ===== -->
+        <section id="panel-notice" class="panel" role="tabpanel" aria-labelledby="nav-notice" tabindex="0">
+            <div class="page-head">
+                <div>
+                    <p class="page-eyebrow">CLOUDEAVE · 官方公告</p>
+                    <h2 class="page-title">官方公告</h2>
+                    <p class="page-sub">服务器公告与版本更新记录</p>
+                </div>
+            </div>
+
+            <div class="pill-tabs" role="tablist" aria-label="官方公告分类">
+                <button type="button" class="pill-tab active" role="tab" id="tab-posts" tabindex="0" aria-controls="sub-posts" aria-selected="true" data-subtarget="sub-posts">公告帖子</button>
+                <button type="button" class="pill-tab" role="tab" id="tab-log" tabindex="-1" aria-controls="sub-log" aria-selected="false" data-subtarget="sub-log">更新日志</button>
+            </div>
+
+            <div id="sub-posts" class="subpanel active" role="tabpanel" aria-labelledby="tab-posts" aria-label="公告帖子">
+                <div class="card">
+                    <!-- 【公告条目模板】复制下面这段并修改标题 / 日期 / 正文
+                    <article class="post">
+                        <h3 class="post-title">公告标题</h3>
+                        <p class="post-meta">2026-12-19</p>
+                        <p class="post-body">公告正文……</p>
+                    </article>
+                    -->
+                    <div class="empty">
+                        <p>暂无公告</p>
+                        <p class="empty-sub">管理员发布公告后会显示在这里</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sub-log" class="subpanel" role="tabpanel" aria-labelledby="tab-log" aria-label="更新日志">
+                <div class="card">
+                    <div class="tl-meta">
+                        <span>共 13 条更新记录</span>
+                        <span class="tl-sep" aria-hidden="true"></span>
+                        <span>当前版本 <b>Ver 1.6.1</b></span>
+                        <span class="tl-sep" aria-hidden="true"></span>
+                        <span>最后更新 12.20</span>
+                    </div>
+                    <div class="tl-year">2026</div>
+                    <ol class="tl-list">
+                    <li class="tl-item is-latest">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">12.20</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.6.1</span>
+                                <h3 class="tl-title">服务器数据第四次备份</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">第四次备份</span><span class="tl-tag is-key">最新</span></div>
+                        </div>
+                    </li>
+                                        <li class="tl-item is-major">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">12.13</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.6.0</span>
+                                <h3 class="tl-title">新增交通系统</h3>
+                            </div>
+                            <p class="tl-text">并实现高版本客户端进服测试。</p>
+                            <div class="tl-tags"><span class="tl-tag">交通时代来袭</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">12.11</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.5.4</span>
+                                <h3 class="tl-title">服务器升级至 B 型配置</h3>
+                            </div>
+                            <p class="tl-text">由 C 型升级为 B 型，性能至少提升 30%。</p>
+                            <div class="tl-tags"><span class="tl-tag">第二次升级</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">11.22</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.5.3</span>
+                                <h3 class="tl-title">服务器数据第三次备份</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">第三次备份</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">11.15</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.5.2</span>
+                                <h3 class="tl-title">服务器更名为「云檐丨CloudEave」</h3>
+                            </div>
+                            <p class="tl-text">并上线官方网站。</p>
+                            <div class="tl-tags"><span class="tl-tag">成为独特的MC服</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">11.07</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.5.1</span>
+                                <h3 class="tl-title">服务器数据第二次备份</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">第二次备份</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item is-major">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">11.01</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.5.0</span>
+                                <h3 class="tl-title">新增商店交易与经济系统</h3>
+                            </div>
+                            <p class="tl-text">同时上线自定义图片展示等功能。</p>
+                            <div class="tl-tags"><span class="tl-tag">经济系统来袭</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item is-major">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">10.18</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.4.0</span>
+                                <h3 class="tl-title">平台迁移至土豆公益互联 C 型</h3>
+                            </div>
+                            <p class="tl-text">服务器平台转移至土豆公益互联的 C 型配置，性能提升至少 80%；同时完成服务器数据第一次备份。</p>
+                            <div class="tl-tags"><span class="tl-tag">第一次升级</span><span class="tl-tag">第一次备份</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item is-major">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">10.12</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.3.0</span>
+                                <h3 class="tl-title">新增 AC 反作弊系统</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">反外挂</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item is-major">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">10.04</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.2.0</span>
+                                <h3 class="tl-title">新增自研 AuthGate 玩家登录系统</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">账号系统</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item is-major">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">10.01</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.1.0</span>
+                                <h3 class="tl-title">新增 GP 领地系统</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">保卫家园</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">09.24</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.0.1</span>
+                                <h3 class="tl-title">服务器正式运行</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">梦的开始</span></div>
+                        </div>
+                    </li>
+                    <li class="tl-item is-major">
+                        <span class="tl-node" aria-hidden="true"></span>
+                        <div class="tl-date"><span class="tl-md">09.23</span></div>
+                        <div class="tl-body">
+                            <div class="tl-row">
+                                <span class="tl-ver">Ver 1.0.0</span>
+                                <h3 class="tl-title">服务器创建</h3>
+                            </div>
+                            <div class="tl-tags"><span class="tl-tag">搭建于雨云平台</span></div>
+                        </div>
+                    </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 面板：补充说明 ===== -->
+        <section id="panel-tips" class="panel" role="tabpanel" aria-labelledby="nav-tips" tabindex="0">
+            <div class="page-head">
+                <div>
+                    <p class="page-eyebrow">CLOUDEAVE · 萌新须知</p>
+                    <h2 class="page-title">萌新玩家注意事项</h2>
+                    <p class="page-sub">刚进入服务器？请仔细阅读以下内容，帮助你快速上手并避免踩坑。</p>
+                </div>
+            </div>
+
+            <div class="tips">
+                <div class="tip">
+                    <h3 class="tip-title">第一次进服</h3>
+                    <p class="tip-content">首次进入服务器请先熟悉出生点周围环境，不要随意破坏公共设施。建议先收集基础资源，制作工具和装备后再外出探索。出生点附近设有公共仓库，可临时存放物品。</p>
+                </div>
+
+                <div class="tip">
+                    <h3 class="tip-title">进服时如何登录</h3>
+                    <p class="tip-content">
+                        本次服务器插件选用作者自研的 Auth Gate 登陆插件。玩家首次进服需注册账号，游戏内聊天栏输入
+                        <span class="cmd">/auth register &lt;密码&gt; &lt;确认密码&gt;</span>
+                        指令即可设置你该账号的密码。后续进服输入
+                        <span class="cmd">/auth login &lt;密码&gt;</span>
+                        或
+                        <span class="cmd">a l &lt;密码&gt;</span>
+                        指令即可登录，若想修改密码，可用指令
+                        <span class="cmd">/auth changepw &lt;旧密码&gt; &lt;新密码&gt;</span>
+                        进行修改。
+                        <br><br>
+                        <strong>注意：</strong>所有指令无需带 <span class="cmd">&lt;&gt;</span> 这类符号；密码必须是数字加字母且保证有 6 位数；你的密码务必要记住！
+                    </p>
+                </div>
+
+                <div class="tip">
+                    <h3 class="tip-title">关于领地与保护</h3>
+                    <p class="tip-content">服务器已关闭生物破坏方块，但玩家仍可交互。请务必圈好自己的领地，重要物资上锁。不要轻易相信陌生人，不要把账号密码借给他人。遇到恶意破坏请及时联系管理员。</p>
+                </div>
+
+                <div class="tip">
+                    <h3 class="tip-title">探索与跑图</h3>
+                    <p class="tip-content">服务器资源有限，请避免无意义的远距离单向跑图，这会产生大量区块加载，严重影响服务器性能。建议结伴探索，或使用地狱交通进行长途移动。发现大型遗迹可以分享给大家。</p>
+                </div>
+
+                <div class="tip">
+                    <h3 class="tip-title">绝对禁止行为</h3>
+                    <p class="tip-content">使用外挂、作弊模组、自动挖矿等违规工具，一经发现永久封禁。恶意卡服、崩服、利用漏洞刷物品均为严重违规。请勿在公屏刷屏、辱骂他人，营造友好的游戏氛围。</p>
+                </div>
+
+                <div class="tip">
+                    <h3 class="tip-title">交流与反馈</h3>
+                    <p class="tip-content">遇到问题、发现 Bug 或有好的建议，欢迎加入交流群反馈。管理员会定期查看并处理。服务器长期开放，后续会持续更新内容，感谢大家的支持与陪伴。</p>
+                </div>
+            </div>
+
+            <div class="group-box">
+                <p>有任何疑问，欢迎加入交流群咨询</p>
+                <div>交流群：<span class="group-number">1127411282</span></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+    <span>© 『云檐丨CloudEave』 · 一个稳定离线、长期运行的MC纯生存服务器！</span>
+</footer>
+
+<script>
+/**
+ * 『云檐丨CloudEave』官网脚本
+ * 数据来源：ServerTap 接口（/server、/players），15 秒自动刷新
+ * 约定：所有 DOM 查询做空值保护，接口异常不影响页面其余交互
+ */
+const MCServer = (function () {
+    'use strict';
+
+    const API_HOST = 'b1.tudouai.cn';
+    const API_PORT = '54007';
+    const REFRESH_INTERVAL = 15000;
+    const REQUEST_TIMEOUT = 8000;
+    const WORLD_NAMES = { NORMAL: '主世界', NETHER: '下界', THE_END: '末地' };
+
+    let menuItems = [];
+    let panels = [];
+    let statusEl = null;
+    let statusTextEl = null;
+    let playerListEl = null;
+    let playerCountEl = null;
+    let refreshBtn = null;
+    let cpuEl = null;
+    let memEl = null;
+    let memSubEl = null;
+    let tpsEl = null;
+    let memBarEl = null;
+    let isRefreshing = false;
+    let switchTimer = null;
+    let statsTimer = null;
+    let apiBase = null;
+    let lastStatus = null;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const scrollBehavior = function () { return motionQuery.matches ? 'auto' : 'smooth'; };
+
+    /* ---------- 接口地址：HTTPS 页面下不请求 HTTP，避免混合内容被拦 ---------- */
+    function apiCandidates() {
+        if (apiBase) return [apiBase];
+        const secure = location.protocol === 'https:';
+        const https = 'https://' + API_HOST + ':' + API_PORT + '/v1';
+        const http = 'http://' + API_HOST + ':' + API_PORT + '/v1';
+        return secure ? [https] : [http, https];
+    }
+
+    async function fetchJSON(path, signal) {
+        const bases = apiCandidates();
+        let lastError = null;
+        for (let i = 0; i < bases.length; i++) {
+            try {
+                const res = await fetch(bases[i] + path, { signal: signal, cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                apiBase = bases[i];
+                return data;
+            } catch (err) {
+                if (err && err.name === 'AbortError') throw err;
+                lastError = err;
+            }
+        }
+        throw lastError || new Error('接口不可用');
+    }
+
+    /* ---------- 初始化 ---------- */
+    function init() {
+        menuItems = Array.prototype.slice.call(document.querySelectorAll('.side-item'));
+        panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+        statusEl = document.getElementById('server-status');
+        statusTextEl = statusEl ? statusEl.querySelector('.status-text') : null;
+        playerListEl = document.getElementById('player-list');
+        playerCountEl = document.getElementById('player-count');
+        refreshBtn = document.getElementById('btn-refresh');
+        cpuEl = document.getElementById('stat-cpu');
+        memEl = document.getElementById('stat-mem');
+        memSubEl = document.getElementById('stat-mem-sub');
+        tpsEl = document.getElementById('stat-tps');
+        memBarEl = document.getElementById('mem-bar');
+
+        syncMenuTabindex();
+        bindMenuEvents();
+        bindSubTabs();
+        bindCopyButtons();
+        bindRefresh();
+        bindNavScrollHint();
+        bindVisibility();
+
+        updateServerStats();
+        startPolling();
+    }
+
+    /* ---------- 栏目切换 ---------- */
+    function bindMenuEvents() {
+        menuItems.forEach(function (item, index) {
+            item.addEventListener('click', function () {
+                switchPanel(item.getAttribute('data-target'));
+            });
+            bindTabKeys(item, index, menuItems, function (el) {
+                switchPanel(el.getAttribute('data-target'));
+            });
+        });
+    }
+
+    function syncMenuTabindex() {
+        menuItems.forEach(function (item) {
+            item.setAttribute('tabindex', item.classList.contains('active') ? '0' : '-1');
+        });
+    }
+
+    function switchPanel(targetId) {
+        const nextPanel = targetId ? document.getElementById(targetId) : null;
+        if (!nextPanel) return;
+
+        const activeMenu = document.querySelector('.side-item[data-target="' + targetId + '"]');
+        const currentPanel = document.querySelector('.panel.active, .panel.is-leaving');
+        const isSame = currentPanel === nextPanel && nextPanel.classList.contains('active') && !switchTimer;
+
+        // 导航高亮立即跟随点击，反馈不等动画
+        menuItems.forEach(function (item) {
+            const on = item === activeMenu;
+            item.classList.toggle('active', on);
+            item.setAttribute('aria-selected', on ? 'true' : 'false');
+            item.setAttribute('tabindex', on ? '0' : '-1');
+        });
+
+        if (activeMenu) {
+            const nav = activeMenu.parentElement;
+            if (nav && nav.scrollWidth > nav.clientWidth + 4) {
+                const left = activeMenu.offsetLeft - (nav.clientWidth - activeMenu.offsetWidth) / 2;
+                nav.scrollTo({ left: Math.max(0, left), behavior: scrollBehavior() });
+            }
+        }
+
+        if (isSame) {
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
+            return;
+        }
+
+        if (switchTimer) {
+            clearTimeout(switchTimer);
+            switchTimer = null;
+        }
+
+        // 只保留当前这一个旧面板退场，其余立即收起
+        panels.forEach(function (panel) {
+            if (panel !== currentPanel) panel.classList.remove('active', 'is-leaving');
+        });
+
+        function revealNext() {
+            if (currentPanel && currentPanel !== nextPanel) currentPanel.classList.remove('is-leaving', 'active');
+            nextPanel.classList.add('active');
+            switchTimer = null;
+        }
+
+        if (currentPanel && currentPanel !== nextPanel) {
+            // 收起 0.2s -> 展开 0.3s，合计 0.5s
+            currentPanel.classList.remove('active');
+            currentPanel.classList.add('is-leaving');
+            switchTimer = setTimeout(revealNext, 200);
+        } else {
+            revealNext();
+        }
+
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    }
+
+    /* 方向键在 tablist 内移动 */
+    function bindTabKeys(el, index, list, activate) {
+        el.addEventListener('keydown', function (e) {
+            let target = null;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') target = list[(index + 1) % list.length];
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') target = list[(index - 1 + list.length) % list.length];
+            else if (e.key === 'Home') target = list[0];
+            else if (e.key === 'End') target = list[list.length - 1];
+            if (!target) return;
+            e.preventDefault();
+            target.focus();
+            activate(target);
+        });
+    }
+
+    /* ---------- 横向导航：横滑渐隐 + 吸顶阴影 ---------- */
+    function bindNavScrollHint() {
+        const nav = document.querySelector('.sidebar');
+        if (!nav) return;
+        const update = function () {
+            const rest = nav.scrollWidth - nav.clientWidth;
+            nav.classList.toggle('can-right', rest - nav.scrollLeft > 4);
+            nav.classList.toggle('can-left', nav.scrollLeft > 10);
+        };
+        const updateStuck = function () {
+            nav.classList.toggle('is-stuck', window.scrollY > 8);
+        };
+        nav.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('scroll', updateStuck, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+        updateStuck();
+    }
+
+    /* ---------- 公告页签 ---------- */
+    function bindSubTabs() {
+        const tabs = Array.prototype.slice.call(document.querySelectorAll('.pill-tab'));
+        tabs.forEach(function (tab, index) {
+            tab.addEventListener('click', function () {
+                switchSubTab(tab.getAttribute('data-subtarget'));
+            });
+            bindTabKeys(tab, index, tabs, function (el) {
+                switchSubTab(el.getAttribute('data-subtarget'));
+            });
+        });
+    }
+
+    function switchSubTab(targetId) {
+        const activeTab = document.querySelector('.pill-tab[data-subtarget="' + targetId + '"]');
+        const activePanel = document.getElementById(targetId);
+        if (!activeTab || !activePanel) return;
+
+        document.querySelectorAll('.pill-tab').forEach(function (tab) {
+            const on = tab === activeTab;
+            tab.classList.toggle('active', on);
+            tab.setAttribute('aria-selected', on ? 'true' : 'false');
+            tab.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        document.querySelectorAll('.subpanel').forEach(function (panel) {
+            panel.classList.toggle('active', panel === activePanel);
+        });
+    }
+
+    /* ---------- 复制 ---------- */
+    function bindCopyButtons() {
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                copyText(btn.getAttribute('data-copy'), btn);
+            });
+        });
+    }
+
+    function copyText(elementId, btn) {
+        const targetEl = document.getElementById(elementId);
+        if (!targetEl || !btn) return;
+        const text = targetEl.textContent.trim();
+        if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+        const label = btn.dataset.label;
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(
+                function () { flashButton(btn, label, '已复制'); },
+                function () { fallbackCopy(text, btn, label); }
+            );
+        } else {
+            fallbackCopy(text, btn, label);
+        }
+    }
+
+    function fallbackCopy(text, btn, label) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            flashButton(btn, label, '已复制');
+        } catch (err) {
+            flashButton(btn, label, '复制失败');
+        } finally {
+            document.body.removeChild(textarea);
+        }
+    }
+
+    function flashButton(btn, label, text) {
+        btn.textContent = text;
+        if (btn._flashTimer) clearTimeout(btn._flashTimer);
+        btn._flashTimer = setTimeout(function () {
+            btn.textContent = label;
+            btn._flashTimer = null;
+        }, 1500);
+    }
+
+    /* ---------- 状态 ---------- */
+    function setServerStatus(status) {
+        if (!statusEl || !statusTextEl) return;
+        const online = status === 'online';
+        const text = online ? '服务器运行中' : '未连接至服务器';
+        // 状态未变化就不动 DOM，避免 aria-live 每 15 秒重复播报
+        if (lastStatus === status && statusTextEl.textContent === text) return;
+        lastStatus = status;
+        statusEl.classList.toggle('is-online', online);
+        statusTextEl.textContent = text;
+    }
+
+    /* ---------- 刷新 ---------- */
+    function bindRefresh() {
+        if (!refreshBtn) return;
+        refreshBtn.addEventListener('click', function () {
+            if (isRefreshing) return;
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = '刷新中…';
+            updateServerStats().finally(function () {
+                refreshBtn.disabled = false;
+                refreshBtn.textContent = '刷新数据';
+            });
+        });
+    }
+
+    function startPolling() {
+        stopPolling();
+        statsTimer = setInterval(updateServerStats, REFRESH_INTERVAL);
+    }
+
+    function stopPolling() {
+        if (statsTimer) {
+            clearInterval(statsTimer);
+            statsTimer = null;
+        }
+    }
+
+    /* 后台标签页暂停轮询，回到前台立即补一次 */
+    function bindVisibility() {
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                stopPolling();
+            } else {
+                updateServerStats();
+                startPolling();
+            }
+        });
+
+        /* 断网 / 恢复网络时即时反馈，不等下一次轮询 */
+        window.addEventListener('offline', function () { setServerStatus('offline'); });
+        window.addEventListener('online', function () { if (!isRefreshing) updateServerStats(); });
+    }
+
+    /* ---------- 拉取数据 ---------- */
+    async function updateServerStats() {
+        if (isRefreshing) return;
+        isRefreshing = true;
+
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = controller ? setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT) : null;
+        const signal = controller ? controller.signal : undefined;
+
+        try {
+            const serverData = await fetchJSON('/server', signal);
+            setServerStatus('online');
+
+            const gb = function (byte) { return (Number(byte || 0) / 1073741824).toFixed(1); };
+            const health = serverData.health || {};
+            const usedMem = (health.totalMemory || 0) - (health.freeMemory || 0);
+            const maxMem = health.maxMemory || 0;
+            const memPercent = maxMem ? Math.min(100, Math.max(0, (usedMem / maxMem) * 100)) : 0;
+
+            if (cpuEl) cpuEl.textContent = (health.cpus || '--') + ' 核心';
+            if (memEl) memEl.textContent = gb(usedMem) + ' GB';
+            if (memSubEl) {
+                memSubEl.textContent = maxMem
+                    ? '上限 ' + gb(maxMem) + ' GB · 已用 ' + Math.round(memPercent) + '%'
+                    : '占用进度';
+            }
+            const tps = Number(serverData.tps);
+            if (tpsEl) tpsEl.textContent = isFinite(tps) ? tps.toFixed(1) : '--';
+            if (memBarEl) memBarEl.style.width = memPercent + '%';
+
+            const online = Number(serverData.onlinePlayers) || 0;
+            const max = Number(serverData.maxPlayers) || 20;
+            if (playerCountEl) playerCountEl.textContent = online + ' / ' + max;
+
+            let players = null;
+            try {
+                players = await fetchJSON('/players', signal);
+            } catch (err) {
+                if (err && err.name === 'AbortError') throw err;
+                players = null; // 玩家列表失败不影响上方数据
+            }
+            if (Array.isArray(players)) renderPlayerList(players);
+        } catch (err) {
+            if (!(err && err.name === 'AbortError')) {
+                console.warn('获取服务器数据失败:', err && err.message ? err.message : err);
+            }
+            setServerStatus('disconnected');
+            renderOfflineState();
+        } finally {
+            if (timer) clearTimeout(timer);
+            isRefreshing = false;
+        }
+    }
+
+    function renderOfflineState() {
+        if (!playerListEl) return;
+        playerListEl.className = 'empty';
+        playerListEl.innerHTML = '<p>暂无玩家在线</p><p class="empty-sub">数据连接中断</p>';
+        if (playerCountEl) playerCountEl.textContent = '-- / --';
+    }
+
+    /* ---------- 玩家列表 ---------- */
+    function renderPlayerList(players) {
+        if (!playerListEl) return;
+
+        if (!players.length) {
+            playerListEl.className = 'empty';
+            playerListEl.innerHTML = '<p>暂无玩家在线</p><p class="empty-sub">数据实时更新中</p>';
+            return;
+        }
+
+        playerListEl.className = 'players';
+        playerListEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
+
+        players.forEach(function (player) {
+            const name = (player && player.displayName) || '未知玩家';
+            const dimKey = (player && player.dimension) || 'NORMAL';
+            const loc = (player && player.location) || [0, 0, 0];
+
+            const card = document.createElement('div');
+            card.className = 'player';
+
+            const avatar = document.createElement('span');
+            avatar.className = 'avatar';
+            avatar.setAttribute('aria-hidden', 'true');
+            avatar.textContent = name.charAt(0).toUpperCase();
+
+            const main = document.createElement('div');
+            main.className = 'player-main';
+
+            const nameEl = document.createElement('span');
+            nameEl.className = 'player-name';
+            nameEl.textContent = name;
+
+            const meta = document.createElement('div');
+            meta.className = 'player-meta';
+
+            const world = document.createElement('span');
+            world.className = 'chip chip-soft';
+            world.textContent = WORLD_NAMES[dimKey] || dimKey;
+
+            const coord = document.createElement('span');
+            coord.className = 'coord';
+            coord.textContent = [loc[0], loc[1], loc[2]].map(function (n) {
+                return Math.round(Number(n) || 0);
+            }).join(' ');
+
+            meta.appendChild(world);
+            meta.appendChild(coord);
+            main.appendChild(nameEl);
+            main.appendChild(meta);
+            card.appendChild(avatar);
+            card.appendChild(main);
+            frag.appendChild(card);
+        });
+
+        playerListEl.appendChild(frag);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    return {
+        switchPanel: switchPanel,
+        switchSubTab: switchSubTab,
+        setServerStatus: setServerStatus,
+        copyText: copyText,
+        manualRefresh: function () { if (refreshBtn) refreshBtn.click(); },
+        refreshStats: updateServerStats
+    };
+})();
+</script>
+<!-- （注：内容由AI生成） -->
+</body>
+</html>
